@@ -1,3 +1,5 @@
+This project was made with Claude
+
 # Miruro APK
 
 Een kleine Android-app (WebView) die miruro.tv opent zonder browserinterface.
