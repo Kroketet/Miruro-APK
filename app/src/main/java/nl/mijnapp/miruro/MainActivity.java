@@ -147,6 +147,14 @@ public class MainActivity extends Activity {
         }
 
         @Override
+        public void onPageFinished(WebView view, String url) {
+            // Geen blauwe tikmarkering (ook niet op onzichtbare lagen).
+            view.evaluateJavascript("(function(){var s=document.createElement('style');"
+                    + "s.textContent='*{-webkit-tap-highlight-color:transparent!important}';"
+                    + "document.head.appendChild(s);})();", null);
+        }
+
+        @Override
         public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
             if (request.isForMainFrame()) {
                 String html = "<html><body style='background:#000;color:#ddd;font-family:sans-serif;"
