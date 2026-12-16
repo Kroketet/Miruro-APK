@@ -17,7 +17,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
-import android.widget.Toast;
 
 import java.io.ByteArrayInputStream;
 import java.util.Locale;
@@ -133,10 +132,6 @@ public class MainActivity extends Activity {
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             if (isNavigationAllowed(request.getUrl())) {
                 return false; // in de app laden
-            }
-            if (request.hasGesture()) {
-                Toast.makeText(MainActivity.this,
-                        "Externe link geblokkeerd", Toast.LENGTH_SHORT).show();
             }
             return true; // blokkeren
         }
